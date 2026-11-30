@@ -213,7 +213,8 @@ h3 { font-size: 1.05rem; margin: 1.75rem 0 0.6rem; }
   display: block;
   height: 8em;
 }
-/* Phones: plain highlights, no pinning (script.js adds .no-fx when it skips the effects) */
+/* Plain highlights, no pinning: phones (script.js adds .no-fx when it skips the effects),
+   or every screen while index.html sets .no-fx */
 .no-fx .stage-pin { position: static; }
 .no-fx .stage-spacer, .no-fx .stage::after { display: none; }
 

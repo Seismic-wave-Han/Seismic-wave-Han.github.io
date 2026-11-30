@@ -104,10 +104,12 @@
   /*    hold (.stage::after) keeps the finished scene pinned at p = 1    */
   /*    before it scrolls away.                                          */
   /*    Phones (the CSS small-screen breakpoint) get the plain           */
-  /*    highlights: no pinning and no effects.                           */
+  /*    highlights: no pinning and no effects. So does every screen      */
+  /*    while index.html sets .no-fx on <html> (effects off for now).    */
   /* ------------------------------------------------------------------ */
   var stages = [];
-  var noEffects = window.matchMedia && window.matchMedia('(max-width: 680px)').matches;
+  var noEffects = document.documentElement.classList.contains('no-fx') ||
+                  (window.matchMedia && window.matchMedia('(max-width: 680px)').matches);
   if (noEffects) document.documentElement.classList.add('no-fx');   /* stays plain even if rotated wider */
 
   function registerStage(name, build) {
